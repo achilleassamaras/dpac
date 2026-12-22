@@ -1,4 +1,4 @@
-# `dpac` — Tool specification (v1.1.0)
+# `dpac` — Tool specification (v1.1.1)
 
 **Purpose.** This document specifies the design of `dpac`, a small Python
 package that computes paper-level and author-level bibliometric quantities from an
@@ -153,7 +153,8 @@ dpac/
 │   ├── test_schemes.py      unit tests for schemes and byline-order resolution
 │   ├── test_openalex.py     page size, API key, capped author lists
 │   ├── test_selfcite.py     classification, rules, metrics, caching
-│   └── test_selfcite_parallel.py   parallel runs, stopping, capped lists, outputs
+│   ├── test_selfcite_parallel.py   parallel runs, stopping, capped lists, outputs
+│   └── test_analysis_scripts_2026_11.py   scripts that recheck the 2026-11 analysis
 ├── analyses/
 │   └── selfcite_2026-11/    plan, scripts and aggregated results of the 2026 analysis
 └── demonstration.ipynb      empirical demonstration notebook

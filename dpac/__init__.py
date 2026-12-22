@@ -31,7 +31,7 @@ from .metrics import (
 from .profile import compute_profile, ResearcherResult
 from .sample import sample_authors, sample_authors_stratified, CONCEPTS, TOPICS
 
-__version__ = "1.1.0"
+__version__ = "1.1.1"
 
 __all__ = [
     "fetch_orcid_works",

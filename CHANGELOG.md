@@ -4,12 +4,27 @@ All notable changes to `dpac` are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.1.1] — 2026-12-22
 
-Repository changes after the v1.1.0 release; no change to the package.
+Scripts and documentation that make the 2026-11 analysis easier to
+reproduce. The package itself is unchanged, and so is every released result.
 
 ### Added
 
+- `analyses/selfcite_2026-11/level1_public_table.py`: recomputes the results
+  that rest on the public list alone (Level 1) and compares them with
+  `results.json`. The released analysis script needs the unreleased summary
+  file even for these results.
+- `analyses/selfcite_2026-11/make_restricted_file.py` and
+  `recompute_from_restricted_file.py`: the first makes a pseudonymised file of
+  within-field ranks and rounded ratios from the unreleased run summary; the
+  second recomputes from it the OpenAlex-based ranking results, with
+  their bootstrap intervals and tests, and compares them with `results.json`.
+  The file is deposited on Zenodo under restricted access:
+  https://doi.org/10.5281/zenodo.25528298.
+- `tests/test_analysis_scripts_2026_11.py` (10 tests, on invented data;
+  skipped where numpy, pandas or scipy are missing); 104 tests in total.
+- `.gitignore` rule for the restricted file.
 - `analyses/selfcite_2026-11/e1_recheck/`: sensitivity check E1 of the
   2026-11 analysis recomputed on 13 October 2026 with the corrected
   truncation flag of v1.1.0, from the run's cache (`results.md`,
@@ -21,6 +36,12 @@ Repository changes after the v1.1.0 release; no change to the package.
   databases. *MetaArXiv preprint*. https://doi.org/10.31222/osf.io/njb39_v1.
   Cited in the README (Analyses and Citation sections) and in the analysis
   folder's README.
+
+### Changed
+
+- `analyses/selfcite_2026-11/README.md`: "How to reproduce" is set out in
+  three routes (public list alone; restricted file; from the beginning), and
+  "What is withheld, and why" describes the restricted file.
 
 ## [1.1.0] — 2026-10-12
 

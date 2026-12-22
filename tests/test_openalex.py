@@ -209,7 +209,7 @@ def test_stratified_sampling_pages_by_100_and_sends_key(monkeypatch):
 
 
 def test_version():
-    assert dpac.__version__ == "1.1.0"
+    assert dpac.__version__ == "1.1.1"
 
 
 def test_connection_error_does_not_carry_key(tmp_path, monkeypatch):

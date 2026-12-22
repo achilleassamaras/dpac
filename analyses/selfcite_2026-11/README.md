@@ -26,7 +26,15 @@ group-level results are released here: no file in this folder names a
 scientist, gives an identifier, or reports a metric for a single scientist.
 As the plan requires, the inclusion section of `results.md` lists the five
 records left out by field, group and reason (two above 80,000 OpenAlex
-citations, three outside the coverage range), without any value.
+citations, three outside the coverage range), without any value. A
+pseudonymised file, from which the OpenAlex-based ranking results can be
+recalculated, is deposited separately under restricted access
+([below](#the-restricted-file)).
+
+The results can be reproduced by three routes, set out under
+[How to reproduce](#how-to-reproduce): the Level 1 results from the public
+list alone; the Level 2 ranking results from the restricted file; or
+everything from the beginning.
 
 ## Files
 
@@ -38,6 +46,9 @@ citations, three outside the coverage range), without any value.
 | [`analyse_selfcite_2026-11.py`](analyse_selfcite_2026-11.py) | The analysis against the plan: inclusion, validation, H1–H5, sensitivity, tables and figures. |
 | [`addendum_top100k_global.py`](addendum_top100k_global.py) | Whole-list top-100,000 comparison, added after the run (descriptive). |
 | [`make_note_figures.py`](make_note_figures.py) | Redraws the two figures with the note's numbering. |
+| [`level1_public_table.py`](level1_public_table.py) | Added in v1.1.1. Recomputes the Level 1 results from the public list alone and compares them with `results.json`. |
+| [`make_restricted_file.py`](make_restricted_file.py) | Added in v1.1.1. Makes the restricted file from the unreleased run summary; published so that its content can be inspected. |
+| [`recompute_from_restricted_file.py`](recompute_from_restricted_file.py) | Added in v1.1.1. Recomputes the Level 2 ranking results from the restricted file and compares them with `results.json`. |
 | [`results.md`](results.md) | Every pre-specified result, as written by the single run. |
 | [`results.json`](results.json) | The same results in machine-readable form. |
 | [`note_table1.csv`](note_table1.csv) | Field-level values of the note's Table 1. |
@@ -49,10 +60,12 @@ citations, three outside the coverage range), without any value.
 | [`e1_recheck/`](e1_recheck/) | Sensitivity check E1 recomputed with the corrected flag of v1.1.0 (`results.md`, `results.json`; 13 October 2026, from the run's cache). Only the E1 sections differ from `results.md`; see [`DEPARTURES.md`](DEPARTURES.md), item 10. |
 
 The scripts are those of the run, with the figure legends relabelled
-afterwards ([`DEPARTURES.md`](DEPARTURES.md), item 9). Their docstrings and
-the plan refer to the author's working sessions by number (*Chat 24*, *26*,
-*27*); the preface of the plan explains them. The run used the `selfcite`
-module as it stood on 12 October 2026; v1.1.0 corrects one flag that enters
+afterwards ([`DEPARTURES.md`](DEPARTURES.md), item 9), except for the three
+marked as added in v1.1.1. The latter change no result: two import the
+analysis script as released, and the third repeats its calculation on its
+own. The docstrings of the original scripts and the plan refer to the author's
+working sessions by number (*Chat 24*, *26*, *27*); the preface of the plan
+explains them. The run used the `selfcite` module as it stood on 12 October 2026; v1.1.0 corrects one flag that enters
 sensitivity check E1 only ([`DEPARTURES.md`](DEPARTURES.md), item 10), and
 E1 as recomputed with v1.1.0 is in [`e1_recheck/`](e1_recheck/).
 
@@ -80,7 +93,73 @@ withheld is the link between named scientists and their OpenAlex records
 and metrics. The repository's `.gitignore` keeps these file patterns out of
 version control.
 
+### The restricted file
+
+For the verification of the published results, a file with one pseudonymised
+row for each of the 596 scientists is deposited on Zenodo with restricted
+files: https://doi.org/10.5281/zenodo.25528298. The description
+of the record is public; access to the file can be requested through the
+record page and is given for the purpose of verification. Each row holds
+
+- a random identifier, the field, and a flag for the random reference group;
+- the within-field ranks by total citations under full counting, the list's
+  self-citation rule, equal shares and harmonic shares, and, for the
+  reference group, the same four ranks pooled across fields;
+- three ratios: the co-author share of self-citations (3 decimals), and the
+  share of the *h*-index kept under the list's all-or-nothing rule and under
+  the fractional (equal) rule (2 decimals).
+
+*D*, *Q*, their bootstrap intervals and the tests depend on ranks alone, so
+no citation count is needed. The file holds no names, identifiers, citation
+counts, *h* values, sample strata or list values. The ratios are rounded
+because an unrounded ratio of two small whole numbers gives them away. The
+file is pseudonymised rather than anonymous, since the sample can be redrawn
+and its OpenAlex records retrieved anew; this is why it is not open.
+[`make_restricted_file.py`](make_restricted_file.py) shows how it was made.
+
 ## How to reproduce
+
+| Route | Results | Needs | Agreement with `results.json` |
+|-------|---------|-------|-------------------------------|
+| (a) Public list alone | Level 1 | The list's career-long Tables 1 and 3 | Exact |
+| (b) Restricted file | Level 2: *D*, *Q*, intervals and tests of the self-citation rule, equal shares and harmonic shares; medians of the three ratios | The restricted file | *D* and *Q* exact; intervals and tests within resampling error; medians within rounding |
+| (c) From the beginning | All | The list, an OpenAlex API key, about 45,000 requests | Level 1 exact; Level 2 approximate |
+
+All routes need Python 3.9 or later with `numpy`, `pandas` and `scipy` (1.10
+or later); (a) also needs `openpyxl` or, for faster reading, `python-calamine`. Routes (a)
+and (b) need neither dpac nor any OpenAlex data.
+
+### (a) Level 1, from the public list alone
+
+The two tables are on the list's page (Inputs, below). From this folder:
+
+```bash
+python level1_public_table.py "Table_1_Authors_career_....xlsx" "Table_3_maxlog_career_....xlsx"
+```
+
+The script prints *D* and *Q* for the two Level 1 comparisons in each field,
+compares every value with `results.json` and ends with `Result: OK` if all
+agree. It takes less than a minute with `python-calamine`, and a few minutes
+with `openpyxl`.
+
+### (b) Level 2 ranking results, from the restricted file
+
+From this folder (the record also holds copies of the script and of
+`results.json`, so that it can be used on its own):
+
+```bash
+python recompute_from_restricted_file.py selfcite_2026-11_ranks_ratios_RESTRICTED.csv
+```
+
+The script prints the released and the recomputed values side by side and
+ends with `Result: OK` if all match. The rows of the file are in random
+order, so the bootstrap resamples differ from those of the original run;
+intervals and *p*-values are therefore compared within resampling error. The
+validation of the OpenAlex self-citation rates against those of the list
+(section A of `results.md`) needs list values and cannot be recalculated
+from the file; nor can the rules and hypotheses that are not in it.
+
+### (c) Everything, from the beginning
 
 **Inputs.**
 

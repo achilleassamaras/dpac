@@ -48,6 +48,8 @@ contrast_sample_*.csv
 selfcite_summary.csv
 selfcite_shares.png
 links_*.csv.gz
+# The pseudonymised file deposited under restricted access
+*_RESTRICTED.csv
 # Copies of the Stanford/Elsevier list tables (large; public elsewhere)
 *.xlsx
 *.parquet

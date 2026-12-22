@@ -274,15 +274,19 @@ and to keep notebook re-runs fast.
   handling and credit sharing in the 2026 (version 9) Stanford/Elsevier
   science-wide author databases: five fields, 596 listed scientists. The
   analysis plan, the scripts and the field- and group-level results; no
-  scientist-level data. Reported in the note cited below
+  scientist-level data. Its README sets out three ways to reproduce the
+  results: from the public list alone, from a pseudonymised file under
+  restricted access, or from the beginning. Reported in the note cited below
   (https://doi.org/10.31222/osf.io/njb39_v1).
 
 ## Versioning and changelog
 
-The current release is **v1.1.0**. It adds the `selfcite` module and the
-`analyses/` folder, and adapts the OpenAlex client to the 2026 API (page
-size 100, API key, author lists capped at 100 names). v1.0.0 was the first
-archived, citable release. The full version history is in
+The current release is **v1.1.1**. It adds scripts and documentation that
+make the 2026-11 analysis easier to reproduce; the package itself is
+unchanged from v1.1.0, which added the `selfcite` module and the `analyses/`
+folder and adapted the OpenAlex client to the 2026 API (page size 100, API
+key, author lists capped at 100 names). v1.0.0 was the first archived,
+citable release. The full version history is in
 [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Citation
@@ -295,7 +299,7 @@ and the software:
 > https://doi.org/10.31222/osf.io/3mkz2_v1
 
 > Samaras, A. G. (2026). *dpac: Declared percentage-based
-> author-contribution metrics from OpenAlex publication records* (v1.1.0).
+> author-contribution metrics from OpenAlex publication records* (v1.1.1).
 > Zenodo. https://doi.org/10.5281/zenodo.20359542
 
 Work that uses the `selfcite` module or the results in

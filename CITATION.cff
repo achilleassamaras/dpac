@@ -6,14 +6,10 @@ authors:
   - family-names: "Samaras"
     given-names: "Achilleas G."
     orcid: "https://orcid.org/0000-0002-0201-3695"
-version: 1.1.0
-date-released: "2026-10-12"
+version: 1.1.1
+date-released: "2026-12-22"
 license: MIT
 repository-code: "https://github.com/achilleassamaras/dpac"
-identifiers:
-  - type: doi
-    value: 10.5281/zenodo.23325076
-    description: v1.1.0 release archive
 keywords:
   - bibliometrics
   - research assessment
