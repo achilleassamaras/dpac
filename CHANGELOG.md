@@ -6,6 +6,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [1.1.1] — 2026-12-22
 
+*Concept DOI: `10.5281/zenodo.20359542`. Version DOI: `10.5281/zenodo.25530002`.*
+
 Scripts and documentation that make the 2026-11 analysis easier to
 reproduce. The package itself is unchanged, and so is every released result.
 
